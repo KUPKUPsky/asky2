@@ -1,0 +1,82 @@
+{
+  "source": "https://github.com/KUPKUPsky/asky1",
+  "capabilities": [
+    {
+      "capability": "Application TanStack Start, pages et composants",
+      "source": "Dépôt GitHub asky1",
+      "outcome": "Code importé sans refonte visuelle ni fonctionnelle; une correction de typage minimale a été nécessaire",
+      "status": "completed",
+      "next_action": "Aucune"
+    },
+    {
+      "capability": "Démonstration de formulaires en mémoire",
+      "source": "src/features/forms",
+      "outcome": "Comportement et données d’exemple conservés",
+      "status": "build_verified",
+      "next_action": "Tests fonctionnels laissés à l’utilisateur comme demandé"
+    },
+    {
+      "capability": "Authentification email et récupération de mot de passe",
+      "source": "src/features/auth et src/integrations/supabase",
+      "outcome": "Implémentation conservée pour le Supabase externe de l’utilisateur",
+      "status": "pending_connection",
+      "next_action": "L’utilisateur connecte son Supabase dans les connecteurs du projet"
+    },
+    {
+      "capability": "Base de données, schéma et autorisations",
+      "source": "Aucun schéma ni migration applicative dans le dépôt",
+      "outcome": "Aucun schéma créé pendant cet import",
+      "status": "not_present",
+      "next_action": "À traiter séparément après la connexion Supabase si nécessaire"
+    },
+    {
+      "capability": "Enregistrements et utilisateurs existants",
+      "source": "Aucun export fourni",
+      "outcome": "Aucune donnée importée",
+      "status": "pending_optional_export",
+      "next_action": "Exports CSV ou JSON seulement si l’utilisateur souhaite migrer des données"
+    },
+    {
+      "capability": "Stockage de fichiers",
+      "source": "Contrat FormRepository.upload sans implémentation",
+      "outcome": "Contrat conservé sans ajout de backend",
+      "status": "source_stub",
+      "next_action": "Implémentation future seulement sur demande"
+    },
+    {
+      "capability": "Fonctions IA de génération, amélioration et analyse",
+      "source": "Contrat FormAI sans implémentation ni appel fournisseur",
+      "outcome": "Interfaces conservées; Lovable AI pourra les alimenter lors d’une demande dédiée",
+      "status": "source_stub",
+      "next_action": "Aucune intégration ajoutée pendant l’import fidèle"
+    },
+    {
+      "capability": "Routes publiques et pages de réponse",
+      "source": "src/routes/f et src/routes/demo",
+      "outcome": "Routes et états actuels importés",
+      "status": "completed",
+      "next_action": "Aucune"
+    },
+    {
+      "capability": "Paiements, emails transactionnels, webhooks et tâches planifiées",
+      "source": "Aucun appel ou configuration détecté",
+      "outcome": "Rien à migrer",
+      "status": "not_present",
+      "next_action": "Aucune"
+    },
+    {
+      "capability": "Secrets et ancienne configuration locale",
+      "source": "Fichier .env exclu de l’inspection et de la copie",
+      "outcome": "Aucun fichier .env, dépôt .git ou métadonnée de l’ancien projet copié",
+      "status": "completed",
+      "next_action": "Le connecteur Supabase de l’utilisateur remplacera la configuration publique du client"
+    },
+    {
+      "capability": "Vérification",
+      "source": "Demande utilisateur: ne pas tester l’application",
+      "outcome": "Compilation technique réussie; aucun scénario fonctionnel navigateur exécuté",
+      "status": "build_verified",
+      "next_action": "L’utilisateur effectue ses propres tests après la connexion Supabase"
+    }
+  ]
+}

@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep the imported TanStack Start structure with routes, feature modules, and integrations; the source repository already uses this stack.
+- Use the user's externally connected Supabase project for application data and authentication; do not enable Lovable Cloud unless the user asks.

@@ -1,23 +1,6 @@
-import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
-  component: Index,
-});
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}
+import { createFileRoute } from '@tanstack/react-router';
+import { z } from 'zod';
+import { Dashboard } from '@/features/forms/dashboard';
+import { pageHead } from '@/features/forms/meta';
+export const Route=createFileRoute('/')({validateSearch:z.object({view:z.string().optional(),q:z.string().optional(),status:z.string().optional(),sort:z.string().optional(),layout:z.string().optional()}),head:()=>pageHead('Mes formulaires'),component:Index});
+function Index(){const search=Route.useSearch();const navigate=Route.useNavigate();return <Dashboard view={search.view??''} q={search.q??''} status={['all','published','draft'].includes(search.status??'')?search.status??'all':'all'} sort={search.sort==='name'?'name':'recent'} layout={search.layout==='list'?'list':'grid'} setSearch={next=>void navigate({search:previous=>({...previous,...next}),replace:true})}/>;}

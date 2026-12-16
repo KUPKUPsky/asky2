@@ -10,33 +10,131 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as DemoFormIdRouteImport } from './routes/demo/$formId'
+import { Route as FFormIdRouteImport } from './routes/f/$formId'
+import { Route as DemoFormIdIndexRouteImport } from './routes/demo/$formId/index'
+import { Route as DemoFormIdRespondRouteImport } from './routes/demo/$formId/respond'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const DemoFormIdRoute = DemoFormIdRouteImport.update({
+  id: '/demo/$formId',
+  path: '/demo/$formId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FFormIdRoute = FFormIdRouteImport.update({
+  id: '/f/$formId',
+  path: '/f/$formId',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoFormIdIndexRoute = DemoFormIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DemoFormIdRoute,
+} as any)
+const DemoFormIdRespondRoute = DemoFormIdRespondRouteImport.update({
+  id: '/respond',
+  path: '/respond',
+  getParentRoute: () => DemoFormIdRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/demo/$formId': typeof DemoFormIdRouteWithChildren
+  '/f/$formId': typeof FFormIdRoute
+  '/demo/$formId/respond': typeof DemoFormIdRespondRoute
+  '/demo/$formId/': typeof DemoFormIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/f/$formId': typeof FFormIdRoute
+  '/demo/$formId/respond': typeof DemoFormIdRespondRoute
+  '/demo/$formId': typeof DemoFormIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/demo/$formId': typeof DemoFormIdRouteWithChildren
+  '/f/$formId': typeof FFormIdRoute
+  '/demo/$formId/respond': typeof DemoFormIdRespondRoute
+  '/demo/$formId/': typeof DemoFormIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/demo/$formId'
+    | '/f/$formId'
+    | '/demo/$formId/respond'
+    | '/demo/$formId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/f/$formId'
+    | '/demo/$formId/respond'
+    | '/demo/$formId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/dashboard'
+    | '/demo/$formId'
+    | '/f/$formId'
+    | '/demo/$formId/respond'
+    | '/demo/$formId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  DemoFormIdRoute: typeof DemoFormIdRouteWithChildren
+  FFormIdRoute: typeof FFormIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +146,97 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/demo/$formId': {
+      id: '/demo/$formId'
+      path: '/demo/$formId'
+      fullPath: '/demo/$formId'
+      preLoaderRoute: typeof DemoFormIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/f/$formId': {
+      id: '/f/$formId'
+      path: '/f/$formId'
+      fullPath: '/f/$formId'
+      preLoaderRoute: typeof FFormIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo/$formId/': {
+      id: '/demo/$formId/'
+      path: '/'
+      fullPath: '/demo/$formId/'
+      preLoaderRoute: typeof DemoFormIdIndexRouteImport
+      parentRoute: typeof DemoFormIdRoute
+    }
+    '/demo/$formId/respond': {
+      id: '/demo/$formId/respond'
+      path: '/respond'
+      fullPath: '/demo/$formId/respond'
+      preLoaderRoute: typeof DemoFormIdRespondRouteImport
+      parentRoute: typeof DemoFormIdRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
+interface DemoFormIdRouteChildren {
+  DemoFormIdRespondRoute: typeof DemoFormIdRespondRoute
+  DemoFormIdIndexRoute: typeof DemoFormIdIndexRoute
+}
+
+const DemoFormIdRouteChildren: DemoFormIdRouteChildren = {
+  DemoFormIdRespondRoute: DemoFormIdRespondRoute,
+  DemoFormIdIndexRoute: DemoFormIdIndexRoute,
+}
+
+const DemoFormIdRouteWithChildren = DemoFormIdRoute._addFileChildren(
+  DemoFormIdRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  DemoFormIdRoute: DemoFormIdRouteWithChildren,
+  FFormIdRoute: FFormIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
