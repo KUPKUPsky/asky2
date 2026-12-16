@@ -18,16 +18,16 @@
     {
       "capability": "Authentification email et récupération de mot de passe",
       "source": "src/features/auth et src/integrations/supabase",
-      "outcome": "Implémentation conservée pour le Supabase externe de l’utilisateur",
-      "status": "pending_connection",
-      "next_action": "L’utilisateur connecte son Supabase dans les connecteurs du projet"
+      "outcome": "Supabase externe ASKY connecté ; code d’authentification existant conservé",
+      "status": "connected",
+      "next_action": "Connexion réelle à vérifier avec un compte utilisateur"
     },
     {
       "capability": "Base de données, schéma et autorisations",
       "source": "Aucun schéma ni migration applicative dans le dépôt",
-      "outcome": "Aucun schéma créé pendant cet import",
-      "status": "not_present",
-      "next_action": "À traiter séparément après la connexion Supabase si nécessaire"
+      "outcome": "Tables forms, form_submissions, form_insights et profiles présentes dans le Supabase connecté ; aucune modification du schéma",
+      "status": "existing_schema",
+      "next_action": "Les adaptations de persistance applicative restent distinctes de la connexion Supabase"
     },
     {
       "capability": "Enregistrements et utilisateurs existants",
@@ -69,7 +69,7 @@
       "source": "Fichier .env exclu de l’inspection et de la copie",
       "outcome": "Aucun fichier .env, dépôt .git ou métadonnée de l’ancien projet copié",
       "status": "completed",
-      "next_action": "Le connecteur Supabase de l’utilisateur remplacera la configuration publique du client"
+      "next_action": "Supabase externe ASKY connecté par l’utilisateur"
     },
     {
       "capability": "Vérification",

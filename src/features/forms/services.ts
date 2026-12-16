@@ -1,6 +1,6 @@
 import type { Form, Submission, Insight } from './model';
 
-/** Contracts for the later backend request. Implement server-side authentication and schema validation there. */
+/** Contracts for persistent form services. Implement server-side authentication and schema validation in their adapters. */
 export interface FormRepository {
   list(): Promise<Form[]>;
   get(id: string): Promise<Form>;
@@ -16,7 +16,7 @@ export interface FormAI {
   improve(form: Form, instruction: string): Promise<Form>;
   analyze(form: Form, submissions: Submission[]): Promise<Insight>;
 }
-export class IntegrationPendingError extends Error { constructor() { super('Le raccordement au backend est prévu dans la prochaine étape.'); } }
+export class IntegrationPendingError extends Error { constructor() { super('Cette fonctionnalité n’est pas implémentée dans cette version de l’application.'); } }
 const pending = async (): Promise<never> => { throw new IntegrationPendingError(); };
 export const repository: FormRepository = { list: pending, get: pending, save: pending, remove: pending, listSubmissions: pending, getPublished: pending, submit: pending, upload: pending };
 export const formAI: FormAI = { generate: pending, improve: pending, analyze: pending };

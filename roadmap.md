@@ -1,7 +1,5 @@
-# Corrections de l’aperçu
+# Supabase connecté
 
-- [x] Vérifier les imports, routes et typages signalés dans la passation.
-- [x] Ajouter les styles absents, sans changer les fonctionnalités.
-- [x] Vérifier la compilation et l’affichage des pages concernées.
-
-Aucun changement du backend ni raccordement IA dans cette étape.
+- [x] Retirer les consignes et messages de mise en attente de Supabase.
+- [x] Conserver les limites réelles des fonctionnalités de démonstration.
+- [x] Vérifier la compilation et la page de connexion.
