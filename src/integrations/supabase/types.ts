@@ -14,7 +14,170 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      form_insights: {
+        Row: {
+          created_at: string
+          form_id: string
+          id: string
+          recommendations: NonNullable<Json>
+          sentiment: NonNullable<Json>
+          summary: string
+          themes: NonNullable<Json>
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          form_id: string
+          id?: string
+          recommendations?: NonNullable<Json>
+          sentiment?: NonNullable<Json>
+          summary: string
+          themes?: NonNullable<Json>
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          form_id?: string
+          id?: string
+          recommendations?: NonNullable<Json>
+          sentiment?: NonNullable<Json>
+          summary?: string
+          themes?: NonNullable<Json>
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "form_insights_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: false
+            referencedRelation: "forms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      form_submissions: {
+        Row: {
+          answers: NonNullable<Json>
+          created_at: string
+          form_id: string
+          id: string
+          metadata: Json | null
+          respondent_email: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          form_id: string
+          id?: string
+          metadata?: Json | null
+          respondent_email?: string | null
+        }
+        Update: {
+          answers?: NonNullable<Json>
+          created_at?: string
+          form_id?: string
+          id?: string
+          metadata?: Json | null
+          respondent_email?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "form_submissions_form_id_fkey"
+            columns: ["form_id"]
+            isOneToOne: false
+            referencedRelation: "forms"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      forms: {
+        Row: {
+          blocks: NonNullable<Json>
+          calculations: NonNullable<Json>
+          category: string | null
+          created_at: string
+          description: string | null
+          icon: string | null
+          id: string
+          rules: NonNullable<Json>
+          settings: NonNullable<Json>
+          status: string
+          thank_you: string | null
+          theme: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          blocks?: NonNullable<Json>
+          calculations?: NonNullable<Json>
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          rules?: NonNullable<Json>
+          settings?: NonNullable<Json>
+          status?: string
+          thank_you?: string | null
+          theme?: string
+          title?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          blocks?: NonNullable<Json>
+          calculations?: NonNullable<Json>
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          icon?: string | null
+          id?: string
+          rules?: NonNullable<Json>
+          settings?: NonNullable<Json>
+          status?: string
+          thank_you?: string | null
+          theme?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_url: string | null
+          created_at: string
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_url?: string | null
+          created_at?: string
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
