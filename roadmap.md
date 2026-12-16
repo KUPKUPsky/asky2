@@ -1,8 +1,7 @@
-# Import du dépôt asky1
+# Corrections de l’aperçu
 
-- [x] Récupérer et inspecter le dépôt public sans exécuter son code.
-- [x] Recenser les fonctionnalités et exclusions dans le suivi de migration.
-- [x] Copier les sources sans refonte ni ancien fichier `.env`.
-- [x] Installer la dépendance Supabase déjà prévue par le dépôt.
-- [x] Vérifier uniquement le démarrage et la compilation technique.
-- [x] Identifier la connexion du Supabase externe comme prochaine action utilisateur.
+- [x] Vérifier les imports, routes et typages signalés dans la passation.
+- [x] Ajouter les styles absents, sans changer les fonctionnalités.
+- [x] Vérifier la compilation et l’affichage des pages concernées.
+
+Aucun changement du backend ni raccordement IA dans cette étape.

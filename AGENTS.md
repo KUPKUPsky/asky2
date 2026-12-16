@@ -33,3 +33,4 @@ use the editor.
 
 - Keep the imported TanStack Start structure with routes, feature modules, and integrations; the source repository already uses this stack.
 - Use the user's externally connected Supabase project for application data and authentication; do not enable Lovable Cloud unless the user asks.
+- Keep imported form-screen presentation in `src/styles.css` using shared semantic tokens; avoid extra styling dependencies.
